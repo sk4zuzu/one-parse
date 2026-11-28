@@ -1,6 +1,8 @@
 import copy
 import fnmatch
-from engine import ParserEngine
+
+from .engine import ParserEngine
+
 
 class ParserBase(ParserEngine):
     class InvalidPath(Exception): pass

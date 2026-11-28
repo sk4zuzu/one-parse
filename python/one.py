@@ -1,6 +1,8 @@
 import copy
 import re
-from base import ParserBase
+
+from .base import ParserBase
+
 
 class OneParser(ParserBase):
     class Vector(ParserBase.Sequence): pass
@@ -176,7 +178,7 @@ class OneParser(ParserBase):
 
         # add a new pair to an existing vector
         if s.get(item) is None or (item_i is not None and item_i == 0):
-            parent = s[list(s.keys())[0]][0].getm('_parent_') # get parent from a neighbor pair
+            parent = s[next(iter(s.keys()))][0].getm('_parent_') # get parent from a neighbor pair
             indent = self.__infer_vector_indent(parent)
             # apply suffix correction to the former last pair
             indent['prev_pair'][4] = indent['prev_suffix']

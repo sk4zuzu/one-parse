@@ -1,5 +1,7 @@
 import re
-from base import ParserBase
+
+from .base import ParserBase
+
 
 class RcParser(ParserBase):
     def parser_proc(self):

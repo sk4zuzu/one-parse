@@ -13,11 +13,11 @@ test: test_one test_rc test_yaml
 
 test_one:
 	rspec $(SELF)/ruby/one_spec.rb
-	python $(SELF)/python/test_one.py
+	python -m unittest python.test_one
 
 test_rc:
 	rspec $(SELF)/ruby/rc_spec.rb
-	python $(SELF)/python/test_rc.py
+	python -m unittest python.test_rc
 
 test_yaml:
-	python $(SELF)/python/test_yaml.py
+	python -m unittest python.test_yaml

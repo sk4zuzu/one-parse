@@ -66,6 +66,6 @@ class ParserEngine:
         try:
             before = self._pos
             return parser()
-        except self.ParseFailure as e:
+        except self.ParseFailure:
             self._pos = before
-            raise e
+            raise

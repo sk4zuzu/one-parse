@@ -1,6 +1,9 @@
 import unittest
 from textwrap import dedent as dd
-from one import OneParser
+
+from ansible_collections.opennebula.deploy.plugins.module_utils.cfgtool import (
+    OneParser,
+)
 
 LEGACY_AUGEAS_GET_TESTS = [
     dd('''
@@ -589,27 +592,27 @@ DROP_TESTS = [{
 }]
 
 class TestOne(unittest.TestCase):
-    def test_AugeasLegacyGet(self):
+    def test_augeas_legacy_get(self):
         for aug in LEGACY_AUGEAS_GET_TESTS:
             op = OneParser(aug)
             op.parse()
             self.assertEqual(op.render(), aug)
 
-    def test_MatchAndGet(self):
+    def test_match_and_get(self):
         for d in MATCH_AND_GET_TESTS:
             op = OneParser(d['input'])
             op.parse()
             self.assertEqual(op.match(d['path'], d['value']), d['match'])
             self.assertEqual(op.get(d['path']), d['get'])
 
-    def test_Put(self):
+    def test_put(self):
         for d in PUT_TESTS:
             op = OneParser(d['input'])
             op.parse()
             op.put(d['path'], d['value'])
             self.assertEqual(op.render(), d['put'])
 
-    def test_Drop(self):
+    def test_drop(self):
         for d in DROP_TESTS:
             op = OneParser(d['input'])
             op.parse()

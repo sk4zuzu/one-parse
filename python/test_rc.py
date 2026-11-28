@@ -1,6 +1,9 @@
 import unittest
 from textwrap import dedent as dd
-from rc import RcParser
+
+from ansible_collections.opennebula.deploy.plugins.module_utils.cfgtool import (
+    RcParser,
+)
 
 PARSE_AND_RENDER_TESTS = [
     dd('''
@@ -251,27 +254,27 @@ DROP_TESTS = [{
 }]
 
 class TestRc(unittest.TestCase):
-    def test_ParseAndRender(self):
+    def test_parse_and_render(self):
         for inp in PARSE_AND_RENDER_TESTS:
             rc = RcParser(inp)
             rc.parse()
             self.assertEqual(rc.render(), inp)
 
-    def test_MatchAndGet(self):
+    def test_match_and_get(self):
         for d in MATCH_AND_GET_TESTS:
             rc = RcParser(d['input'])
             rc.parse()
             self.assertEqual(rc.match(d['path'], d['value']), d['match'])
             self.assertEqual(rc.get(d['path']), d['get'])
 
-    def test_Put(self):
+    def test_put(self):
         for d in PUT_TESTS:
             rc = RcParser(d['input'])
             rc.parse()
             rc.put(d['path'], d['value'])
             self.assertEqual(rc.render(), d['put'])
 
-    def test_Drop(self):
+    def test_drop(self):
         for d in DROP_TESTS:
             rc = RcParser(d['input'])
             rc.parse()

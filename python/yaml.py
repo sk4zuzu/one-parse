@@ -1,5 +1,7 @@
 import io
-from base import ParserBase
+
+from .base import ParserBase
+
 
 class YamlParser(ParserBase):
     def parser_proc(self):
@@ -63,10 +65,10 @@ class YamlParser(ParserBase):
                     v = v[p]
                 except KeyError:
                     if isinstance(n, str):
-                        v[p] = dict()
+                        v[p] = {}
                         v = v[p]
                     elif isinstance(n, int):
-                        v[p] = list()
+                        v[p] = []
                         v = v[p]
                     else:
                         raise self.InvalidPath
@@ -80,11 +82,11 @@ class YamlParser(ParserBase):
                         raise self.EmptyMatch
                 elif p == 0:
                     if isinstance(n, str):
-                        t = dict()
+                        t = {}
                         v.append(t)
                         v = t
                     elif isinstance(n, int):
-                        t = list()
+                        t = []
                         v.append(t)
                         v = t
                     else:

@@ -1,6 +1,10 @@
 import unittest
 from textwrap import dedent
-from yaml import YamlParser
+
+from ansible_collections.opennebula.deploy.plugins.module_utils.cfgtool import (
+    YamlParser,
+)
+
 
 def dd(inp):
     return dedent(inp).lstrip('\n')
@@ -221,26 +225,26 @@ DROP_TESTS = [{
 }]
 
 class TestYaml(unittest.TestCase):
-    def test_ParseAndRender(self):
+    def test_parse_and_render(self):
         for inp in PARSE_AND_RENDER_TESTS:
             yp = YamlParser(inp)
             yp.parse()
             self.assertEqual(yp.render(), inp)
 
-    def test_Get(self):
+    def test_get(self):
         for d in GET_TESTS:
             yp = YamlParser(d['input'])
             yp.parse()
             self.assertEqual(yp.get(d['path']), d['get'])
 
-    def test_Put(self):
+    def test_put(self):
         for d in PUT_TESTS:
             yp = YamlParser(d['input'])
             yp.parse()
             yp.put(d['path'], d['value'])
             self.assertEqual(yp.render(), d['put'])
 
-    def test_Drop(self):
+    def test_drop(self):
         for d in DROP_TESTS:
             yp = YamlParser(d['input'])
             yp.parse()
